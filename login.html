@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<title>Login portal</title>
+<title>Login Portal</title>
 <style>
     * {
         box-sizing: border-box;
@@ -15,6 +15,7 @@
         display: flex;
         align-items: center;
         justify-content: center;
+        margin: 0;
     }
 
     .login-card {
@@ -90,13 +91,15 @@
         pointer-events: none;
     }
 
-    .success {
+    .message {
         text-align: center;
-        color: green;
         margin-top: 15px;
         display: none;
         animation: fadeIn 0.5s ease;
     }
+
+    .success { color: green; }
+    .error { color: red; }
 
     @keyframes fadeIn {
         from { opacity: 0; }
@@ -110,23 +113,32 @@
     <h2>Login</h2>
 
     <div class="field">
-        <input type="text" id="username" placeholder=" " required>
-        <label>Username</label>
+        <input type="text" id="username" placeholder=" " required aria-label="Username">
+        <label for="username">Username</label>
     </div>
 
     <div class="field">
-        <input type="password" id="password" placeholder=" " required>
-        <label>Password</label>
+        <input type="password" id="password" placeholder=" " required aria-label="Password">
+        <label for="password">Password</label>
     </div>
 
-    <button onclick="login()">Log In</button>
-    <div class="success" id="successMsg">✅ Login Successful</div>
+    <button id="loginBtn">Log In</button>
+
+    <div class="message success" id="successMsg">✅ Login Successful</div>
+    <div class="message error" id="errorMsg">❌ Invalid credentials</div>
 </div>
 
 <script>
 function login() {
-    const btn = document.querySelector("button");
+    const btn = document.getElementById("loginBtn");
     const success = document.getElementById("successMsg");
+    const error = document.getElementById("errorMsg");
+    const username = document.getElementById("username").value.trim();
+    const password = document.getElementById("password").value.trim();
+
+    // Reset messages
+    success.style.display = "none";
+    error.style.display = "none";
 
     btn.classList.add("loading");
     btn.textContent = "Logging in...";
@@ -134,9 +146,17 @@ function login() {
     setTimeout(() => {
         btn.classList.remove("loading");
         btn.textContent = "Log In";
-        success.style.display = "block";
+
+        // Simple demo validation
+        if (username === "admin" && password === "1234") {
+            success.style.display = "block";
+        } else {
+            error.style.display = "block";
+        }
     }, 1500);
 }
+
+document.getElementById("loginBtn").addEventListener("click", login);
 </script>
 
 </body>
