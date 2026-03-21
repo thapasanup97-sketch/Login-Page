@@ -1,0 +1,38 @@
+from PIL import Image
+import numpy as np
+import matplotlib.pyplot as plt
+import os
+
+# Path to baboon image
+img_path = '/Users/sagunt/Desktop/imageprocessing/baboon.png'
+output_path = '/Users/sagunt/Desktop/imageprocessing/baboon_log.png'
+
+if os.path.exists(img_path):
+    # Load image and convert to grayscale
+    img = Image.open(img_path).convert("L")
+    img_np = np.array(img, dtype=float)
+    
+    # Apply logarithmic transformation
+    c = 255 / np.log(1 + np.max(img_np))
+    img_log_np = c * np.log(1 + img_np)
+    img_log_np = np.uint8(np.clip(img_log_np, 0, 255))  # Ensure 0-255
+    img_log = Image.fromarray(img_log_np)
+    
+    # Display original and log-transformed images
+    fig, axs = plt.subplots(1, 2, figsize=(12,6))
+    axs[0].imshow(img, cmap='gray')
+    axs[0].set_title("Original Grayscale")
+    axs[0].axis('off')
+    
+    axs[1].imshow(img_log, cmap='gray')
+    axs[1].set_title("Logarithmic Transformation")
+    axs[1].axis('off')
+    
+    plt.show()
+    
+    # Save log-transformed image
+    img_log.save(output_path)
+    print(f"Logarithmic transformed image saved as {output_path}")
+    
+else:
+    print("baboon.png not found!")
